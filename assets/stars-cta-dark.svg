@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 136" width="900" height="136" role="img" aria-label="Open Source Star Callout — Drop a star on a repo">
+  <defs>
+    <linearGradient id="starBgD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="60%" stop-color="#111629"/>
+      <stop offset="100%" stop-color="#1C1427"/>
+    </linearGradient>
+    <linearGradient id="starTopD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="starGlowAmberD" cx="12%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starGlowPurpleD" cx="88%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="starGridD" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <clipPath id="starClipD">
+      <rect x="1" y="1" width="898" height="134" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .pill-lbl { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.4px; }
+    .cta-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 800; fill: #F8FAFC; letter-spacing: -0.3px; }
+    .cta-sub { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12.8px; fill: #CBD5E1; }
+    .cta-hint { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; fill: #94A3B8; }
+    .term-hdr { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 10px; fill: #64748B; }
+    .term-cmd { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 11.5px; fill: #E2E8F0; }
+    .term-ok { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 10.8px; fill: #6EE7B7; }
+    .term-star { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-size: 10.5px; fill: #FCD34D; }
+    @keyframes starPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.84); }
+    }
+    @keyframes starBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .star-dot { transform-box: fill-box; transform-origin: center; animation: starPulse 2.1s ease-in-out infinite; }
+    .star-cur { animation: starBlink 1.1s step-end infinite; }
+  </style>
+
+  <g clip-path="url(#starClipD)">
+    <rect width="900" height="136" fill="url(#starBgD)"/>
+    <rect width="900" height="136" fill="url(#starGridD)"/>
+    <rect width="900" height="136" fill="url(#starGlowAmberD)"/>
+    <rect width="900" height="136" fill="url(#starGlowPurpleD)"/>
+    <rect x="0" y="0" width="900" height="3" fill="url(#starTopD)"/>
+
+    <!-- Status pill -->
+    <rect x="28" y="18" width="276" height="24" rx="12" fill="#F59E0B" fill-opacity="0.14" stroke="#F59E0B" stroke-opacity="0.40" stroke-width="1"/>
+    <circle cx="43" cy="30" r="4" fill="#F59E0B" class="star-dot"/>
+    <text x="55" y="33.8" class="pill-lbl" fill="#FCD34D">OPEN SOURCE · SUPPORT THE TOOLS</text>
+
+    <!-- Main copy -->
+    <text x="28" y="68" class="cta-title">Found a tool useful? Drop a ⭐ on the repo!</text>
+    <text x="28" y="92" class="cta-sub">Every star boosts discovery, supports free OSS &amp; keeps the lights on in Santiago.</text>
+    <text x="28" y="114" class="cta-hint">↓ Click any <tspan fill="#FCD34D" font-weight="600">★ STAR</tspan> button below to open the repo &amp; leave a star</text>
+
+    <!-- Terminal star widget -->
+    <rect x="594" y="18" width="280" height="100" rx="10" fill="#070A12" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+    <line x1="594" y1="42" x2="874" y2="42" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="610" cy="30" r="3.5" fill="#EF4444" fill-opacity="0.85"/>
+    <circle cx="622" cy="30" r="3.5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="634" cy="30" r="3.5" fill="#10B981" fill-opacity="0.85"/>
+    <text x="646" y="33.5" class="term-hdr">star-request · fabian.oss</text>
+
+    <text x="608" y="63" class="term-cmd"><tspan fill="#A855F7">$</tspan> gh repo star FabianIMV/*<tspan class="star-cur" fill="#38BDF8">_</tspan></text>
+    <text x="608" y="83" class="term-ok">✔ 200 OK · Appreciation logged</text>
+    <text x="608" y="102" class="term-star">★ 1 click = +100% maintainer morale</text>
+  </g>
+
+  <rect x="1" y="1" width="898" height="134" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+</svg>
