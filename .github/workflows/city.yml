@@ -1,0 +1,41 @@
+name: Keep the lights on
+
+# Counts the stars of the repos in the city and redraws it. Commits only when a
+# count changed, so quiet hours leave no trace in the history.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/city.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/city.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if a light changed
+        run: |
+          git add assets/city
+          if git diff --cached --quiet; then
+            echo "No new stars this hour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(city): update the lights"
+          git pull --rebase origin main
+          git push origin HEAD:main
